@@ -48,3 +48,11 @@ Changes and interpretations made while implementing the plan. Update the report 
   uses `order_in_movie`, so partially timed films are not scrambled.
 - `search()` always returns both `tracks` and `movies` lists; the one the intent does not use is empty.
 - Baseline modes `tfidf`/`bm25` rank the whole index of the intent's result kind (no candidates, no re-ranking).
+
+## Phase 5 — API and UI
+- Added `GET /health` (catalog size and active weights).
+- The UI sends `click` to `/interact` whenever a **song** is opened (track page). Opening a movie sends nothing,
+  because `/interact` and the profile are defined over tracks.
+- The search bar has a small ranking-mode selector (full / no rerank / BM25 / TF-IDF) so the baselines can be shown live
+  in the demo. Default is `full`.
+- `frontend/.env.example` sets `VITE_API_URL` (default `http://localhost:8000`).
