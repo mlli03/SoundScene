@@ -42,6 +42,8 @@ class Index:
     X_tracks: np.ndarray                 # L2-normalized tag vectors, one row per track
     X_movies: np.ndarray                 # genre tag vectors, one row per movie
     tag_vocab: frozenset[str]
+    bm25_track_titles: BM25Okapi | None = None   # title + artist only, used by the router
+    bm25_movie_titles: BM25Okapi | None = None   # title only, used by the router
     title_lookup: dict[str, set[str]] = field(default_factory=dict)
 
     # ------------------------------------------------------------ lookups
@@ -77,6 +79,13 @@ class Index:
         tokens = tokenize(query)
         if not tokens:
             return np.zeros(bm25.corpus_size)
+        return np.asarray(bm25.get_scores(tokens), dtype=float)
+
+    def title_scores(self, kind: str, query: str) -> np.ndarray:
+        bm25 = self.bm25_track_titles if kind == "track" else self.bm25_movie_titles
+        tokens = tokenize(query)
+        if bm25 is None or not tokens:
+            return np.zeros(len(self.ids(kind)))
         return np.asarray(bm25.get_scores(tokens), dtype=float)
 
     def tfidf_scores(self, kind: str, query: str) -> np.ndarray:
@@ -152,6 +161,9 @@ def build(tracks: pd.DataFrame, movies: pd.DataFrame, placements: pd.DataFrame,
 
     bm25_tracks = BM25Okapi([tokenize(d) for d in song_docs], k1=config.BM25_K1, b=config.BM25_B)
     bm25_movies = BM25Okapi([tokenize(d) for d in movie_docs], k1=config.BM25_K1, b=config.BM25_B)
+    bm25_track_titles = BM25Okapi([tokenize(f"{t} {a}") for t, a in zip(tracks["title"], tracks["artist"])],
+                                  k1=config.BM25_K1, b=config.BM25_B)
+    bm25_movie_titles = BM25Okapi([tokenize(t) for t in movies["title"]], k1=config.BM25_K1, b=config.BM25_B)
     tfidf_tracks, tfidf_track_matrix = _tfidf(song_docs)
     tfidf_movies, tfidf_movie_matrix = _tfidf(movie_docs)
 
@@ -179,6 +191,7 @@ def build(tracks: pd.DataFrame, movies: pd.DataFrame, placements: pd.DataFrame,
         tfidf_track_matrix=tfidf_track_matrix, tfidf_movie_matrix=tfidf_movie_matrix,
         tag_vectorizer=tag_vectorizer, X_tracks=X_tracks, X_movies=X_movies,
         tag_vocab=frozenset(tag_vectorizer.vocabulary_) | config.MOOD_TAGS,
+        bm25_track_titles=bm25_track_titles, bm25_movie_titles=bm25_movie_titles,
         title_lookup=title_lookup,
     )
 

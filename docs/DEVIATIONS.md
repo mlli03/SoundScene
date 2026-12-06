@@ -28,3 +28,23 @@ Changes and interpretations made while implementing the plan. Update the report 
 - The tag TF-IDF vectorizer is fitted on track tag lists **and** movie genre lists, so movie genre vectors share the
   vocabulary with track tag vectors. Track tag TF is binary (each kept tag counts once); IDF does the weighting.
 - TMDB genre names are mapped to tags with the same synonym table as Last.fm tags (e.g. Science Fiction → sci-fi).
+
+## Phase 4 — retrieval
+- **Router uses title-only BM25 first.** The plan compares the top BM25 score of the full song and movie indexes. But
+  every song document contains the titles of its movies, and movie documents are long (overviews), so the full-document
+  comparison sent most movie-title queries to `song` or `both` ("Pulp Fiction" → song, "Shrek" → both on the demo
+  data). The router now applies the same 1.5× ratio rule to two small title-only BM25 indexes (movie title; song title +
+  artist) and falls back to the full-document scores only when no title matches (e.g. scene-description queries).
+  `Route.basis` records which was used. Candidate generation and scoring still use the full documents.
+- **Tag rule skips exact titles.** A query that exactly equals a catalog song or movie title is not treated as a
+  genre/mood query even if it contains a tag word (otherwise "Jailhouse Rock" would route to genre).
+- Mood tags from `config.MOOD_TAGS` are added to the router vocabulary even if no track carries them yet.
+- `q_tags` is built from every vocabulary tag found in the query, whatever the intent; for most title queries it is
+  empty and the tag term is 0.
+- `g(q,t)` for Last.fm similarity uses the match score divided by the largest match in the candidate pool.
+- `from_lastfm_user` seeds matched tracks with weight 1.0 each, without decay (decaying 50 seed tracks would leave only
+  the last few). Clicks and likes after that decay as specified.
+- `scene_playlist` orders by `timestamp_sec` only when **every** placement of the film has a timestamp; otherwise it
+  uses `order_in_movie`, so partially timed films are not scrambled.
+- `search()` always returns both `tracks` and `movies` lists; the one the intent does not use is empty.
+- Baseline modes `tfidf`/`bm25` rank the whole index of the intent's result kind (no candidates, no re-ranking).
