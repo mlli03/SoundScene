@@ -28,6 +28,7 @@ class Prepared:
     cands: dict[str, list[cand_mod.Candidate]] = field(default_factory=dict)
     feats: dict[str, np.ndarray] = field(default_factory=dict)
     route: router.Route | None = None
+    _mmr_inputs: dict = field(default_factory=dict)   # kind -> (vecs, artists), filled on first use
 
 
 def prepare(query: str, idx: Index, session_id: str | None = None, with_candidates: bool = True) -> Prepared:
@@ -59,8 +60,11 @@ def rank(prep: Prepared, kind: str, idx: Index, mode: str = "full", k: int = con
     if mode == "norerank":
         order = list(np.argsort(-scores, kind="stable")[:k])
     elif mode == "full":
-        vecs = scoring.item_vectors(kind, [c.id for c in cands], idx)
-        artists = [idx.track(c.id)["artist"] for c in cands] if kind == "track" else None
+        if kind not in prep._mmr_inputs:
+            vecs = scoring.item_vectors(kind, [c.id for c in cands], idx)
+            artists = [idx.track(c.id)["artist"] for c in cands] if kind == "track" else None
+            prep._mmr_inputs[kind] = (vecs, artists)
+        vecs, artists = prep._mmr_inputs[kind]
         order = rerank.mmr(scores, vecs, artists, k=k)
     else:
         raise ValueError(f"unknown mode {mode!r}; expected one of {config.SEARCH_MODES}")

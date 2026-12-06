@@ -56,3 +56,17 @@ Changes and interpretations made while implementing the plan. Update the report 
 - The search bar has a small ranking-mode selector (full / no rerank / BM25 / TF-IDF) so the baselines can be shown live
   in the demo. Default is `full`.
 - `frontend/.env.example` sets `VITE_API_URL` (default `http://localhost:8000`).
+
+## Phase 6 — evaluation
+- Metric code lives in `soundscene/metrics.py` (shared by `evaluate.py` and `tune_weights.py`, and unit-tested).
+- `evaluate.py` also writes `results/results_per_query.csv`; queries whose relevant set is empty in the catalog
+  (e.g. a target film that was filtered out) are skipped with a warning rather than scored 0.
+- The profile term is always 0 offline (no session), so w3 never changes a ranking during tuning and many weight
+  vectors tie exactly. `tune_weights.py` breaks remaining ties (after MAP, then nDCG@10) by the smallest L1 distance
+  to the default weights.
+- `results_table.tex` row labels: TF-IDF, BM25, Full (no rerank), Full + MMR; best value per column in bold. Rename
+  them to match the report's Table 2 if needed.
+- `kappa.py` writes `data/eval/disagreements.csv`; filling its `resolved` column and rerunning with `--resolved`
+  applies the resolutions.
+- `pool_for_labeling.py` gives both annotators the same shuffled order (seed 42) and refuses to overwrite an existing
+  sheet without `--force`.
