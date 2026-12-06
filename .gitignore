@@ -1,0 +1,23 @@
+# secrets
+.env
+
+# data outputs
+data/cache/
+data/processed/
+data_demo/
+results/*.csv
+!results/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# node
+frontend/node_modules/
+frontend/dist/
+
+# os
+.DS_Store
