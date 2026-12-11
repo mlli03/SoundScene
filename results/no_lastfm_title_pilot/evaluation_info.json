@@ -1,0 +1,19 @@
+{
+  "scope": "20 held-out movie/song title queries; 10 per type",
+  "tuning_queries": "Earlier 20-query movie/song development set; not the later balanced development set",
+  "weights": {
+    "bm25": 0.35000000000000003,
+    "tag": 0.0,
+    "profile": 0.0,
+    "graph": 0.30000000000000004,
+    "pop": 0.35000000000000003
+  },
+  "query_relevance": "Catalog placement links, not independent judgments",
+  "diversity": "Not reported: track tag vectors are unavailable",
+  "limitations": [
+    "No genre or mood queries were evaluated.",
+    "No Last.fm track tags, similarity, or track popularity are available.",
+    "MMR uses movie genre vectors, but track tag vectors are zero.",
+    "The same catalog supplies the retrieval index and title-query relevance."
+  ]
+}

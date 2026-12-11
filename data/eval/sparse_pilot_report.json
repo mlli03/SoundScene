@@ -1,0 +1,202 @@
+{
+  "status": "sparse pilot; no judgments have been supplied",
+  "index": "data/processed/no_lastfm/tuning/index.pkl",
+  "weights": "data/processed/no_lastfm/tuning/weights.json",
+  "modes": [
+    "tfidf",
+    "bm25",
+    "norerank",
+    "full"
+  ],
+  "pool_depth_per_mode": 20,
+  "queries": 30,
+  "queries_with_candidates": 2,
+  "query_document_pairs": 21,
+  "limitations": [
+    "The index contains no Last.fm track tags or similar-track data.",
+    "Results are a sparse pilot, not a representative genre/mood evaluation.",
+    "Two independent human annotations are still required to compute kappa."
+  ],
+  "per_query": [
+    {
+      "qid": "dev011",
+      "query": "rock",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev012",
+      "query": "pop",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev013",
+      "query": "jazz",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev014",
+      "query": "hip hop",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev015",
+      "query": "electronic",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev016",
+      "query": "happy",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev017",
+      "query": "sad",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev018",
+      "query": "chill",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev019",
+      "query": "upbeat",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "dev020",
+      "query": "romantic",
+      "split": "dev",
+      "candidates": 0
+    },
+    {
+      "qid": "test021",
+      "query": "folk",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test022",
+      "query": "country",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test023",
+      "query": "blues",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test024",
+      "query": "classical",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test025",
+      "query": "alternative",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test026",
+      "query": "reggae",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test027",
+      "query": "metal",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test028",
+      "query": "punk",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test029",
+      "query": "soul",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test030",
+      "query": "disco",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test031",
+      "query": "dark",
+      "split": "test",
+      "candidates": 20
+    },
+    {
+      "qid": "test032",
+      "query": "energetic",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test033",
+      "query": "melancholy",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test034",
+      "query": "calm",
+      "split": "test",
+      "candidates": 1
+    },
+    {
+      "qid": "test035",
+      "query": "relaxing",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test036",
+      "query": "uplifting",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test037",
+      "query": "angry",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test038",
+      "query": "dreamy",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test039",
+      "query": "nostalgic",
+      "split": "test",
+      "candidates": 0
+    },
+    {
+      "qid": "test040",
+      "query": "peaceful",
+      "split": "test",
+      "candidates": 0
+    }
+  ]
+}

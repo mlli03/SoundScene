@@ -1,0 +1,22 @@
+qid,query,doc_id,title,artist,tags,relevant
+test031,dark,3a3093190001,Into the West,Annie Lennox,,0
+test031,dark,56034400a4c3,Blue Tacoma,Russell Dickerson,,0
+test031,dark,efe2ccca0dea,Love Is A Tricky Thing,Cate Song,,1
+test031,dark,09c246db82e6,The Green Dragon,Billy Boyd and Dominic Monaghan,,0
+test031,dark,8e390d29b5d7,Make It Bang (feat. TT The Artist),Baauer,,0
+test031,dark,d96bdf632e71,A Shadow Lies Between Us,Liv Tyler,,1
+test031,dark,a1f4cb92a364,Party Life,Blaze & Chin Check,,1
+test031,dark,cb1e0528c520,Aragorn's Coronation,Viggo Mortensen,,0
+test031,dark,af24a7dc694a,Tonight,Party Hard,,1
+test031,dark,a2257cda44d2,Automobile,Kaleo,,0
+test031,dark,73e29f96d0ce,The Party Starts Right Now,U4L Featuring Beth Enloe,,0
+test031,dark,ecdb3cb924dc,The Edge of Night,Billy Boyd,,1
+test031,dark,aba9dbd30b24,I Got a Name,Jim Croce,,0
+test034,calm,a7a52968cd4e,Leave You Far Behind (Lunatics Roller Coaster Mix),Lunatic Calm,,0
+test031,dark,71b96860d24a,The House of Healing,Liv Tyler,,0
+test031,dark,8e02530553db,Rainbow Explosion,Hot Toothpaste,,0
+test031,dark,c0914f4df7fa,BlackOut,"Felli Fel (as DJ Felli Fel) presents The Americanos featuring Lil Jon, Juicy J (as Juicy J)",,0
+test031,dark,9180a72e3cfc,William Tell Overture,Ted Caplan,,0
+test031,dark,bb87a00c3ed8,American Dreamin',Brooke Eden,,0
+test031,dark,3a4bcdc26cd7,Devil's Whisper,Raury,,1
+test031,dark,21d38a213364,Las Mil y Una Noches,Santi Mostaffa,,0
